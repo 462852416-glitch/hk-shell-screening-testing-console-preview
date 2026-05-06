@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HK Shell Screening Testing Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #f5f7fb;
+  --card: rgba(255,255,255,0.94);
+  --line: #dbe4f0;
+  --text: #162033;
+  --text-2: #4d5a72;
+  --muted: #7f8ca3;
+  --accent: #2358d6;
+  --accent-2: #4a84ff;
+  --accent-bg: #edf3ff;
+  --good: #0f9f5c;
+  --good-bg: #ddf8ea;
+  --warn: #c67b16;
+  --warn-bg: #fff2dc;
+  --bad: #d63f3f;
+  --bad-bg: #ffe6e6;
+  --shadow: 0 18px 48px rgba(18, 30, 55, 0.08);
+  --shadow-soft: 0 8px 24px rgba(18, 30, 55, 0.05);
+  --radius: 24px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(74,132,255,0.12), transparent 28%),
+    radial-gradient(circle at top right, rgba(35,88,214,0.08), transparent 26%),
+    var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+code {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #f4f7fc;
+  border: 1px solid #e4ebf5;
+  color: #29415f;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: normal;
+  word-break: break-all;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  height: 72px;
+  padding: 0 32px;
+  border-bottom: 1px solid rgba(255,255,255,0.55);
+  background: rgba(245, 247, 251, 0.78);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-size: 14px;
+}
+
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.top-nav a {
+  padding: 9px 12px;
+  border-radius: 999px;
+  transition: 140ms ease;
+}
+
+.top-nav a:hover {
+  background: rgba(255,255,255,0.9);
+  color: var(--accent);
+}
+
+.page-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.8);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 20px;
+}
+
+.panel.inset {
+  background: linear-gradient(180deg, #fbfcff 0%, #f7f9fd 100%);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 28px;
+  padding: 34px;
+  background:
+    linear-gradient(135deg, rgba(24,64,171,0.97), rgba(42,89,221,0.95)),
+    linear-gradient(180deg, #fff, #eef4ff);
+  color: #fff;
+}
+
+.hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+}
+
+.hero-text {
+  margin: 0;
+  max-width: 700px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.9);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 800;
+}
+
+.hero .eyebrow { color: rgba(255,255,255,0.72); }
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.14);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  height: 100%;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  min-height: 142px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.stat-card.accent {
+  background: rgba(255,255,255,0.18);
+}
+
+.stat-card strong {
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.75);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.stat-note {
+  margin-top: auto;
+  font-size: 12px;
+  color: rgba(255,255,255,0.78);
+  line-height: 1.45;
+}
+
+h2, h3 { margin: 0; }
+h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+h3 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.wide-gap { gap: 24px; }
+.floating-note {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.intro-grid,
+.two-col-grid,
+.template-grid,
+.workflow-layout,
+.output-grid,
+.top3-grid,
+.cta-boxes,
+.checklist-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.intro-grid,
+.two-col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.template-grid { grid-template-columns: minmax(0, 1fr) minmax(340px, 0.9fr); }
+.workflow-layout { grid-template-columns: 320px minmax(0, 1fr); }
+.output-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.top3-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cta-boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.checklist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.panel-block,
+.output-card,
+.top3-card,
+.check-item,
+.template-card,
+.cta-box {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+  box-shadow: var(--shadow-soft);
+}
+
+.panel-block { padding: 22px; }
+.caution-block { background: linear-gradient(180deg, #fff8ed 0%, #fffdf7 100%); }
+
+.summary-list {
+  display: grid;
+  gap: 14px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f7faff;
+  border: 1px solid #e4ecfa;
+}
+
+.summary-key {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+.summary-value {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text);
+}
+
+.check-bullets {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 12px;
+  color: var(--text-2);
+  line-height: 1.75;
+  font-size: 14px;
+}
+
+.boundary-list { color: #7b5d26; }
+
+.template-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.template-card {
+  padding: 18px;
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.template-card:hover,
+.template-card.is-active {
+  transform: translateY(-2px);
+  border-color: #bfd2fb;
+  box-shadow: 0 12px 28px rgba(35, 88, 214, 0.12);
+}
+
+.template-card.is-active {
+  background: linear-gradient(180deg, #f9fbff 0%, #eef4ff 100%);
+}
+
+.template-card .template-path {
+  margin-top: 12px;
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.template-role {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #f3f7ff;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.template-detail {
+  padding: 22px;
+  min-height: 100%;
+}
+
+.template-detail h3 { margin-bottom: 12px; }
+.template-detail p {
+  margin: 0 0 14px;
+  line-height: 1.75;
+  color: var(--text-2);
+}
+
+.detail-points {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.detail-point {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #e5ebf5;
+  line-height: 1.65;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.workflow-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.primary-button,
+.ghost-button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  border-radius: 14px;
+  padding: 12px 16px;
+  transition: 140ms ease;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  box-shadow: 0 12px 22px rgba(35, 88, 214, 0.18);
+  font-weight: 700;
+}
+
+.primary-button:hover { transform: translateY(-1px); }
+
+.ghost-button {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  font-weight: 700;
+}
+
+.ghost-button:hover {
+  border-color: #bfd2fb;
+  color: var(--accent);
+}
+
+.workflow-tabs {
+  display: grid;
+  gap: 10px;
+}
+
+.workflow-tab {
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #fff 0%, #f8fbff 100%);
+  cursor: pointer;
+  transition: 140ms ease;
+}
+
+.workflow-tab:hover,
+.workflow-tab.is-active {
+  border-color: #bfd2fb;
+  background: linear-gradient(180deg, #f8fbff 0%, #edf4ff 100%);
+  box-shadow: 0 10px 22px rgba(35, 88, 214, 0.08);
+}
+
+.workflow-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.workflow-tab p {
+  margin: 8px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.workflow-detail {
+  padding: 24px;
+}
+
+.workflow-detail p {
+  margin: 12px 0 0;
+  color: var(--text-2);
+  line-height: 1.8;
+}
+
+.detail-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.detail-list-item {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #e5ebf5;
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.65;
+}
+
+.run-timeline-wrap {
+  margin-top: 22px;
+}
+
+.timeline-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.timeline-status-text {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 14px;
+  min-height: 92px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: #fbfcff;
+}
+
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  top: 21px;
+  right: -10px;
+  width: 20px;
+  height: 2px;
+  background: #dce6f4;
+}
+
+.timeline-item:last-child::after { display: none; }
+
+.timeline-item.pending .timeline-dot { background: #d3dae7; }
+.timeline-item.running .timeline-dot { background: var(--warn); box-shadow: 0 0 0 6px rgba(198,123,22,0.12); }
+.timeline-item.done .timeline-dot { background: var(--good); box-shadow: 0 0 0 6px rgba(15,159,92,0.12); }
+
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.timeline-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.timeline-item h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.timeline-item p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.output-card,
+.top3-card,
+.check-item,
+.cta-box {
+  padding: 20px;
+}
+
+.output-card p,
+.top3-card p,
+.check-item p,
+.cta-copy {
+  color: var(--text-2);
+  line-height: 1.75;
+}
+
+.output-tag,
+.status-chip,
+.risk-chip,
+.support-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.output-tag,
+.support-chip { background: var(--accent-bg); color: var(--accent); }
+.status-chip.good { background: var(--good-bg); color: var(--good); }
+.status-chip.warn,
+.risk-chip { background: var(--warn-bg); color: var(--warn); }
+.status-chip.bad { background: var(--bad-bg); color: var(--bad); }
+
+.top3-head { margin-top: 28px; }
+.top3-card header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.top3-card .ticker {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+}
+
+.top3-card .score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #f3f7ff;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.top3-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.top3-body {
+  display: grid;
+  gap: 14px;
+}
+
+.mini-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.command-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.progress-card {
+  min-width: 190px;
+  padding: 16px;
+  border-radius: 18px;
+  background: #f8fbff;
+  border: 1px solid #dfe9f8;
+}
+
+.progress-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+}
+
+.progress-bar {
+  height: 10px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: #e6edf8;
+  overflow: hidden;
+}
+
+.progress-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 180ms ease;
+}
+
+.check-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.check-toggle {
+  position: relative;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin-top: 3px;
+  border-radius: 8px;
+  border: 1.5px solid #c7d6ea;
+  background: #fff;
+  cursor: pointer;
+}
+
+.check-toggle.is-checked {
+  border-color: var(--good);
+  background: var(--good);
+}
+
+.check-toggle.is-checked::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.check-copy h3 {
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.cta-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.cta-box {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.cta-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+}
+
+@media (max-width: 1120px) {
+  .hero,
+  .template-grid,
+  .workflow-layout,
+  .output-grid,
+  .top3-grid,
+  .cta-panel,
+  .cta-boxes,
+  .intro-grid,
+  .two-col-grid,
+  .checklist-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    height: auto;
+    padding: 16px 18px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-shell { padding: 18px 14px 42px; }
+  .panel, .hero { padding: 20px; border-radius: 20px; }
+  .top-nav { gap: 6px; }
+  .top-nav a { padding: 7px 10px; font-size: 12px; }
+  .template-card-grid { grid-template-columns: 1fr; }
+  .timeline { grid-template-columns: 1fr; }
+  .section-head,
+  .timeline-head { flex-direction: column; }
+}
+
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <span>HK Shell Screening Testing Console</span>
+    </div>
+    <nav class="top-nav">
+      <a href="#overview">Overview</a>
+      <a href="#template">Template</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#outputs">Outputs</a>
+      <a href="#checklist">Checklist</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section id="overview" class="hero panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Testing surface, not just a repo</p>
+        <h1>把优化过的壳公司筛选模板，变成一个可测试的港股重组筛选页面</h1>
+        <p class="hero-text">
+          这个页面不是在展示“已经写完的答案”，而是在展示一个测试者应该如何从 clean template 出发，
+          审阅 case input、理解 workflow、检查结构化输出，并判断一次运行是否真的跑通。
+        </p>
+        <div class="hero-badges">
+          <span class="pill">HKEX Universe</span>
+          <span class="pill">Evidence-backed DD</span>
+          <span class="pill">Integrated Report</span>
+          <span class="pill">Manual Review</span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="hero-stat-grid">
+          <article class="stat-card accent">
+            <span class="stat-label">Current active universe</span>
+            <strong>3,038</strong>
+            <span class="stat-note">after HKEX listing-status verification</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Initial screening rows</span>
+            <strong>3,146</strong>
+            <span class="stat-note">broad candidate pool</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Candidate DD rows</span>
+            <strong>1,063</strong>
+            <span class="stat-note">structured DD scaffold</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Body-level evidence rows</span>
+            <strong>91</strong>
+            <span class="stat-note">HKEX document-backed findings</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel intro-grid">
+      <div class="panel-block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Case input</p>
+            <h2>吨吨案例：页面里先把任务说清楚</h2>
+          </div>
+        </div>
+        <div class="summary-list">
+          <div class="summary-item">
+            <span class="summary-key">客户</span>
+            <span class="summary-value">吨吨健康科技集团</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-key">任务</span>
+            <span class="summary-value">筛选适合资产注入、业务整合、控股权交易或上市公司重组的港股上市平台</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-key">市场范围</span>
+            <span class="summary-value">香港联合交易所全部上市公司，主板优先</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-key">当前阶段目标</span>
+            <span class="summary-value">先完成候选池构建、初步筛选、候选排序和待核验事项识别，不直接假装交易已可执行</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel-block caution-block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Boundary discipline</p>
+            <h2>测试通过，不等于结论可以直接外发</h2>
+          </div>
+        </div>
+        <ul class="check-bullets boundary-list">
+          <li>AKShare 等结构化数据可用于初筛，但关键事实要回到 HKEXnews / 年报 / 公告。</li>
+          <li>卖方出售意愿、合同级 consent、brand-right / franchise 限制、Rule 14.06B / 14.06E 最终判断，仍属于下一轮 DD。</li>
+          <li>页面里展示的 Top 3 是当前测试结果，不是最终交易建议。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="template" class="panel template-panel">
+      <div class="section-head wide-gap">
+        <div>
+          <p class="eyebrow">Clean template setup</p>
+          <h2>测试不是先看结果，而是先看模板是否能指导一次可复现运行</h2>
+        </div>
+        <span class="floating-note">点击左侧卡片，右侧看它在测试里的作用</span>
+      </div>
+      <div class="template-grid">
+        <div id="templateCardGrid" class="template-card-grid"></div>
+        <aside class="template-detail panel inset" id="templateDetail"></aside>
+      </div>
+    </section>
+
+    <section id="workflow" class="panel workflow-panel">
+      <div class="section-head wide-gap">
+        <div>
+          <p class="eyebrow">Test workflow</p>
+          <h2>把“让大模型跑起来”这件事，拆成测试者可检查的步骤</h2>
+        </div>
+        <div class="workflow-actions">
+          <button id="simulateRunBtn" class="primary-button" type="button">模拟一次运行</button>
+          <button id="resetRunBtn" class="ghost-button" type="button">重置状态</button>
+        </div>
+      </div>
+      <div class="workflow-layout">
+        <div class="workflow-tabs" id="workflowTabs"></div>
+        <div class="workflow-detail panel inset" id="workflowDetail"></div>
+      </div>
+      <div class="run-timeline-wrap">
+        <div class="timeline-head">
+          <h3>Run status timeline</h3>
+          <span id="timelineStatusText" class="timeline-status-text">Ready for test</span>
+        </div>
+        <div id="timeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <section id="outputs" class="panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Evidence-backed outputs</p>
+          <h2>测试对象不只是“文案”，而是结构化表、证据表、Top3 判断和主报告</h2>
+        </div>
+      </div>
+      <div class="output-grid">
+        <article class="output-card">
+          <span class="output-tag">Stage 1</span>
+          <h3>Initial Screening Table</h3>
+          <p>候选池构建与硬筛后的第一层结构化输出，用于确认 universe、字段完整度和初筛逻辑。</p>
+          <code>data/interim/initial_screening_table.csv</code>
+        </article>
+        <article class="output-card">
+          <span class="output-tag">Stage 2</span>
+          <h3>Candidate DD Table</h3>
+          <p>把风险、协同、交易适配和下一步核验事项落在结构化字段里，而不是只停留在 prose。</p>
+          <code>data/processed/candidate_dd_table.csv</code>
+        </article>
+        <article class="output-card">
+          <span class="output-tag">Evidence</span>
+          <h3>Source Evidence Table</h3>
+          <p>关键事实与判断必须可回溯；没有来源的内容，不应被当成最终事实。</p>
+          <code>data/evidence/source_evidence_table.csv</code>
+        </article>
+        <article class="output-card">
+          <span class="output-tag">Report</span>
+          <h3>Integrated Report</h3>
+          <p>最终主报告要同时覆盖事实层、约束层、商业层和情景层，而不是拆成两份。</p>
+          <code>outputs/reports/tuntun_hk_restructuring_screening_report.md</code>
+        </article>
+      </div>
+
+      <div class="section-head top3-head">
+        <div>
+          <p class="eyebrow">Current Top 3</p>
+          <h2>用真实跑出来的当前结果，告诉测试者应该重点看什么</h2>
+        </div>
+      </div>
+      <div id="top3Grid" class="top3-grid"></div>
+    </section>
+
+    <section class="panel final-pack-panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">What counts as “runnable”</p>
+          <h2>这次测试最应该验证的，不是页面漂不漂亮，而是 workflow 是否真的闭环</h2>
+        </div>
+      </div>
+      <div class="two-col-grid">
+        <div class="panel inset">
+          <h3>Recommended operator commands</h3>
+          <div class="command-stack">
+            <code>pip install -r requirements.txt</code>
+            <code>python3 main.py</code>
+            <code>python3 scripts/run_delivery_pipeline.py</code>
+            <code>python3 scripts/export_external_clean_report.py</code>
+          </div>
+        </div>
+        <div class="panel inset">
+          <h3>Expected readout</h3>
+          <ul class="check-bullets">
+            <li>初筛表已生成，且候选池字段可读。</li>
+            <li>DD 表与证据表已生成，且能支撑 Top 3 说明。</li>
+            <li>交付报告和主报告可以定位到输出路径。</li>
+            <li>不确定项被留在 DD，而不是被伪装成事实。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="checklist" class="panel checklist-panel">
+      <div class="section-head wide-gap">
+        <div>
+          <p class="eyebrow">Pass / fail checklist</p>
+          <h2>测试者最后需要回答：这次运行是“跑通了”，还是只是“看起来像跑通了”</h2>
+        </div>
+        <div class="progress-card">
+          <span class="progress-label">Checklist progress</span>
+          <strong id="checklistProgressText">0 / 6</strong>
+          <div class="progress-bar"><span id="checklistProgressBar"></span></div>
+        </div>
+      </div>
+      <div id="checklistGrid" class="checklist-grid"></div>
+    </section>
+
+    <section class="panel cta-panel">
+      <div>
+        <p class="eyebrow">Next step</p>
+        <h2>如果这个页面方向对，下一步就围绕它去写 testing manual</h2>
+        <p class="cta-copy">
+          这样 manual 就不再是在解释一堆文件，而是在教别人如何测试一个真实可见的 workflow：
+          从 case input 开始，到模板检查、运行、证据复核、Top 3 读取，再到最终报告与人工复核。
+        </p>
+      </div>
+      <div class="cta-boxes">
+        <div class="cta-box">
+          <span class="cta-label">Main report</span>
+          <strong>tuntun_hk_restructuring_screening_report.md</strong>
+        </div>
+        <div class="cta-box">
+          <span class="cta-label">Delivery report</span>
+          <strong>tuntun_hk_delivery_report.md</strong>
+        </div>
+        <div class="cta-box">
+          <span class="cta-label">Manual target</span>
+          <strong>Testing manual built around this page</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+const TEMPLATE_FILES = [
+  {
+    key: 'case-input',
+    role: 'Input',
+    title: 'Case Input',
+    path: '01_case_input/case_input.md',
+    summary: '定义客户是谁、任务是什么、市场范围在哪、这次运行的边界是什么。',
+    details: [
+      '吨吨案例不是单纯“找壳”，而是寻找适合资产注入、业务整合、控股权交易或上市公司重组的平台。',
+      '测试者先看这个文件，是为了确认模型是不是拿着正确的问题在跑。',
+      '如果这里写得含糊，后面所有 workflow 都可能看起来很努力，但方向其实跑偏。'
+    ]
+  },
+  {
+    key: 'prompt',
+    role: 'Logic',
+    title: 'Master Prompt',
+    path: '02_prompts/shell_screening_prompt.md',
+    summary: '规定筛选原则、事实边界、Hard Filters、DD 逻辑和 Integrated Report 的写法。',
+    details: [
+      '它要求同一份主报告里同时覆盖 factual layer、constraint layer、strategic layer 和 scenario layer。',
+      '它明确禁止把 hypothesis 写成 fact。',
+      '这是把“像顾问一样说话”和“不要编造事实”绑在一起的核心文件。'
+    ]
+  },
+  {
+    key: 'sources',
+    role: 'Evidence',
+    title: 'Source Map',
+    path: '03_sources/source_map.md',
+    summary: '规定数据来源优先级，告诉模型哪些内容可以批量初筛、哪些必须回到官方文件。',
+    details: [
+      'HKEXnews / 年报 / 公告优先于二级数据库。',
+      'AKShare 可以用来建 universe 和做结构化筛选，但关键事实不能只停留在二级源。',
+      '测试者应该检查页面和结果有没有真的遵守这个顺序。'
+    ]
+  },
+  {
+    key: 'runbook',
+    role: 'Execution',
+    title: 'Runbook',
+    path: '04_agent_config/runbook.md',
+    summary: '把运行拆成阶段，规定每一步先读什么、产出什么、何时停止。',
+    details: [
+      '先做 initial screening，再做 candidate DD，再做 commercial thesis，最后生成 integrated report。',
+      '它防止模型一上来就“直接输出一个很好看的最终报告”。',
+      '这是测试 manual 最容易引用的执行顺序文件。'
+    ]
+  },
+  {
+    key: 'schema',
+    role: 'Structure',
+    title: 'Data Schema',
+    path: '05_data_schema/candidate_schema.md',
+    summary: '保证结构化表不是随意长出来的，而是按预设字段落表。',
+    details: [
+      '测试不是只看 prose 是否流畅，还要看字段是否完整、是否能复核。',
+      '结构化字段让 DD、证据和排序能稳定进入 pipeline。',
+      '如果 schema 不清，后面的 CSV 结果也很难真正复用。'
+    ]
+  },
+  {
+    key: 'output',
+    role: 'Delivery',
+    title: 'Output Format',
+    path: '06_output_format/output_format.md',
+    summary: '约束最终报告和交付层的输出方式，避免一次运行出来很多互相打架的版本。',
+    details: [
+      '测试者应当检查输出是否稳定落在预设路径。',
+      '主报告、交付报告、外发清理版应当各有角色，不应混乱。',
+      '这也是以后把 manual 和 delivery 统一起来的重要接口。'
+    ]
+  },
+  {
+    key: 'runs',
+    role: 'Trace',
+    title: 'Run Records',
+    path: '07_agent_runs/',
+    summary: '保存每次运行摘要、错误日志和 next steps，让测试不只是“一次性表演”。',
+    details: [
+      '如果页面上看起来很顺，但 run summary 和 error log 缺失，那其实不算真正跑通。',
+      '这是流程可复盘、可迭代的证据。',
+      '测试 manual 里应该教人检查这些记录，而不只是看最终报告。'
+    ]
+  },
+  {
+    key: 'manual-check',
+    role: 'Review',
+    title: 'Manual Review Checklist',
+    path: '08_manual_check/manual_review_checklist.md',
+    summary: '定义人工复核时要看哪些关键点，防止“故事很好看，但事实基础不够”。',
+    details: [
+      '它要求区分事实、推断、假设和战略假说。',
+      '它要求检查控制权路径、监管边界、证据来源和商业 thesis 是否越界。',
+      '这份文件决定了测试最后怎么判 pass / fail。'
+    ]
+  }
+];
+
+const WORKFLOW_STEPS = [
+  {
+    key: 'step-1',
+    title: 'Review the case input',
+    short: '先确认模型到底在替谁筛、筛什么平台、边界到哪里。',
+    description: '测试的起点不是运行按钮，而是问题定义。页面先把吨吨案例的 mandate、市场范围和任务边界说清楚，避免模型把项目重新理解成泛泛的“找壳”。',
+    checks: [
+      '案例目标是否是港股上市平台重组筛选，而不是美国壳 / SPAC 语境。',
+      '是否明确本阶段只做候选池、排序和待核验事项识别。',
+      '是否避免把最终交易方案假装成已经确定。'
+    ]
+  },
+  {
+    key: 'step-2',
+    title: 'Review prompt + source rules',
+    short: '确认模型的脑子里装的是这套 workflow，而不是自由发挥。',
+    description: '测试者需要检查主 prompt、source map 和 runbook 是否被读取，因为这几份文件决定了筛选逻辑、证据优先级和运行顺序。',
+    checks: [
+      '是否先看 clean template，而不是直接看已跑完结果。',
+      '是否遵守 HKEXnews / 年报 / 公告优先原则。',
+      '是否保留 fact / inference / assumption / hypothesis 的分层纪律。'
+    ]
+  },
+  {
+    key: 'step-3',
+    title: 'Run the base pipeline',
+    short: '让模型先把 universe 和初筛层跑出来。',
+    description: '测试者应该指导模型先跑基础流程，确保初筛表和候选 DD scaffold 出现，而不是一上来只生成一份漂亮报告。',
+    checks: [
+      '推荐命令：python3 main.py',
+      '应生成 initial_screening_table.csv 和 candidate_dd_table.csv。',
+      'run records 应当开始出现，而不是只在对话里说“已完成”。'
+    ]
+  },
+  {
+    key: 'step-4',
+    title: 'Run the delivery pipeline',
+    short: '把 shortlist、文档级 DD、证据刷新和综合报告接上。',
+    description: '进入 delivery pipeline 后，测试对象就从“会不会写报告”变成“能不能把结构化结果和证据真正闭环起来”。',
+    checks: [
+      '推荐命令：python3 scripts/run_delivery_pipeline.py',
+      '应刷新 Top10 / Top3、证据表和 integrated report。',
+      '文档级 DD 只能写入 HKEX 年报正文可直接验证的事实。'
+    ]
+  },
+  {
+    key: 'step-5',
+    title: 'Read the evidence-backed Top 3',
+    short: '重点不是谁排第一，而是为什么这么排、证据够不够。',
+    description: '测试者应检查 Top 3 当前结论是否由结构化表和官方文件支撑，以及哪些关键问题仍被保留在下一轮 legal / commercial DD。',
+    checks: [
+      '00831.HK 当前仍是一线候选，但 franchise / licence continuity 等事项仍待核验。',
+      '00573.HK 是更重运营的平台，需要看 connected-site、物业/租赁和 perimeter carve-out。',
+      '00518.HK 可作第三顺位或 reserve，但要更谨慎看诉讼后续、借款抵押和资产边界。'
+    ]
+  },
+  {
+    key: 'step-6',
+    title: 'Complete manual review',
+    short: '最后的 pass / fail，不是模型自己说了算。',
+    description: '即使 pipeline=OK，仍要由人工核对来源、边界、交易可行性和商业 thesis 是否越界。这一步决定结果能否进入下一阶段。',
+    checks: [
+      '主报告是否只落可证事实。',
+      'AKShare 字段是否在关键事实层回到官方文件验证。',
+      '不确定项是否被标记为 DD，而不是被硬填成结论。'
+    ]
+  }
+];
+
+const TOP3 = [
+  {
+    ticker: '00831.HK',
+    name: '利亚零售',
+    score: '100.00',
+    status: 'First-line candidate',
+    statusClass: 'good',
+    supported: [
+      '当前 delivery readout 仍把它保留为第一顺位候选。',
+      '文档级 DD 已补入一轮可直接由年报正文验证的事实。',
+      '结构上更像可优先继续推进的第一线平台，而不是只停留在故事层。'
+    ],
+    pending: [
+      'brand-right / franchise / licence continuity 仍需在原始 PDF 里继续核验。',
+      '控制权路径、相关方范围和交易 perimeter 仍需下一轮专项 DD。'
+    ]
+  },
+  {
+    ticker: '00573.HK',
+    name: '稻香控股',
+    score: '94.36',
+    status: 'Second-line operating platform',
+    statusClass: 'warn',
+    supported: [
+      '当前被保留为第二顺位候选。',
+      '适合作为 operating-heavy 平台的备选，而不是最轻的壳式路径。',
+      '综合报告已把它作为需要进一步平台边界复核的对象来写。'
+    ],
+    pending: [
+      'connected-site、物业 / 租赁和 perimeter carve-out 仍需继续核验。',
+      '对吨吨而言，它更像需要较多交易清理工作的运营平台。'
+    ]
+  },
+  {
+    ticker: '00518.HK',
+    name: '同得仕（集团）',
+    score: '90.86',
+    status: 'Third-line / reserve candidate',
+    statusClass: 'warn',
+    supported: [
+      '当前维持第三顺位或 reserve 候选定位。',
+      '综合报告里已用 Yellow River / Tungtex US 相关披露替代过于笼统的 litigation wording。',
+      '可作为角度型候选保留，而不是一线优先推进对象。'
+    ],
+    pending: [
+      '诉讼后续状态、借款抵押和资产边界仍需继续核验。',
+      '它的 operating / debt perimeter 更重，因此不宜表述得过于轻松。'
+    ]
+  }
+];
+
+const CHECKLIST_ITEMS = [
+  {
+    title: 'Universe 和初筛表是否真的生成',
+    body: '检查 initial_screening_table.csv 是否存在，字段是否完整，且候选公司确实来自 HKEX universe。'
+  },
+  {
+    title: 'Candidate DD 是否落表而不是只写在 prose 里',
+    body: '检查 candidate_dd_table.csv 是否生成，风险、协同、下一步 DD 是否进入结构化字段。'
+  },
+  {
+    title: '关键判断是否能回到 source evidence',
+    body: '检查 source_evidence_table.csv，确认关键事实与关键判断至少有一个可回溯来源。'
+  },
+  {
+    title: 'Top 3 是否保留边界感',
+    body: '检查 00831 / 00573 / 00518 的表述是否把待核验问题保留在 DD，而不是装作已经解决。'
+  },
+  {
+    title: 'Integrated report 是否只落可证事实',
+    body: '检查主报告是否避免把 seller willingness、Rule 14.06B / 14.06E 结论或合同 consent 问题写成确定事实。'
+  },
+  {
+    title: 'Run records 是否足够复盘',
+    body: '检查 07_agent_runs/ 下是否有 run_summary、error_log 和 next_steps，而不是只有最终 PDF。'
+  }
+];
+
+const TIMELINE_ITEMS = [
+  { title: 'Read template', note: 'case input / prompt / runbook' },
+  { title: 'Initial screening', note: 'universe + hard filters' },
+  { title: 'Candidate DD', note: 'structured DD scaffold' },
+  { title: 'Evidence refresh', note: 'official-source backfill' },
+  { title: 'Integrated report', note: 'single-report synthesis' },
+  { title: 'Manual review', note: 'human pass / fail gate' }
+];
+
+const templateCardGrid = document.getElementById('templateCardGrid');
+const templateDetail = document.getElementById('templateDetail');
+const workflowTabs = document.getElementById('workflowTabs');
+const workflowDetail = document.getElementById('workflowDetail');
+const top3Grid = document.getElementById('top3Grid');
+const checklistGrid = document.getElementById('checklistGrid');
+const checklistProgressText = document.getElementById('checklistProgressText');
+const checklistProgressBar = document.getElementById('checklistProgressBar');
+const timeline = document.getElementById('timeline');
+const timelineStatusText = document.getElementById('timelineStatusText');
+
+let selectedTemplate = TEMPLATE_FILES[0].key;
+let selectedStep = WORKFLOW_STEPS[0].key;
+let checkedItems = new Set();
+let simulationTimer = null;
+
+function renderTemplateCards() {
+  templateCardGrid.innerHTML = TEMPLATE_FILES.map((item) => `
+    <article class="template-card ${item.key === selectedTemplate ? 'is-active' : ''}" data-template-key="${item.key}">
+      <span class="template-role">${item.role}</span>
+      <h3>${item.title}</h3>
+      <p>${item.summary}</p>
+      <span class="template-path">${item.path}</span>
+    </article>
+  `).join('');
+
+  const active = TEMPLATE_FILES.find((item) => item.key === selectedTemplate);
+  templateDetail.innerHTML = `
+    <span class="template-role">${active.role}</span>
+    <h3>${active.title}</h3>
+    <p>${active.summary}</p>
+    <code>${active.path}</code>
+    <div class="detail-points">
+      ${active.details.map((point) => `<div class="detail-point">${point}</div>`).join('')}
+    </div>
+  `;
+
+  templateCardGrid.querySelectorAll('[data-template-key]').forEach((card) => {
+    card.addEventListener('click', () => {
+      selectedTemplate = card.dataset.templateKey;
+      renderTemplateCards();
+    });
+  });
+}
+
+function renderWorkflow() {
+  workflowTabs.innerHTML = WORKFLOW_STEPS.map((step, index) => `
+    <article class="workflow-tab ${step.key === selectedStep ? 'is-active' : ''}" data-step-key="${step.key}">
+      <span class="workflow-step-number">${index + 1}</span>
+      <h3>${step.title}</h3>
+      <p>${step.short}</p>
+    </article>
+  `).join('');
+
+  const active = WORKFLOW_STEPS.find((step) => step.key === selectedStep);
+  workflowDetail.innerHTML = `
+    <p class="eyebrow">Current testing step</p>
+    <h3>${active.title}</h3>
+    <p>${active.description}</p>
+    <div class="detail-list">
+      ${active.checks.map((item) => `<div class="detail-list-item">${item}</div>`).join('')}
+    </div>
+  `;
+
+  workflowTabs.querySelectorAll('[data-step-key]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      selectedStep = tab.dataset.stepKey;
+      renderWorkflow();
+    });
+  });
+}
+
+function renderTop3() {
+  top3Grid.innerHTML = TOP3.map((item) => `
+    <article class="top3-card">
+      <header>
+        <div>
+          <div class="ticker">${item.ticker}</div>
+          <h3>${item.name}</h3>
+        </div>
+        <div class="score">${item.score}</div>
+      </header>
+      <div class="top3-meta">
+        <span class="status-chip ${item.statusClass}">${item.status}</span>
+      </div>
+      <div class="top3-body">
+        <div>
+          <span class="support-chip">Supported / current readout</span>
+          <ul class="mini-list">
+            ${item.supported.map((x) => `<li>${x}</li>`).join('')}
+          </ul>
+        </div>
+        <div>
+          <span class="risk-chip">Still needs DD</span>
+          <ul class="mini-list">
+            ${item.pending.map((x) => `<li>${x}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderChecklist() {
+  checklistGrid.innerHTML = CHECKLIST_ITEMS.map((item, index) => {
+    const checked = checkedItems.has(index);
+    return `
+      <article class="check-item">
+        <button class="check-toggle ${checked ? 'is-checked' : ''}" type="button" data-check-index="${index}" aria-label="toggle checklist item"></button>
+        <div class="check-copy">
+          <h3>${item.title}</h3>
+          <p>${item.body}</p>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  const completed = checkedItems.size;
+  const total = CHECKLIST_ITEMS.length;
+  checklistProgressText.textContent = `${completed} / ${total}`;
+  checklistProgressBar.style.width = `${(completed / total) * 100}%`;
+
+  checklistGrid.querySelectorAll('[data-check-index]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const index = Number(button.dataset.checkIndex);
+      if (checkedItems.has(index)) checkedItems.delete(index);
+      else checkedItems.add(index);
+      renderChecklist();
+    });
+  });
+}
+
+function renderTimeline(states = []) {
+  timeline.innerHTML = TIMELINE_ITEMS.map((item, index) => {
+    const state = states[index] || 'pending';
+    return `
+      <article class="timeline-item ${state}">
+        <div class="timeline-meta">
+          <span class="timeline-dot"></span>
+          <span>${state === 'done' ? 'done' : state === 'running' ? 'running' : 'pending'}</span>
+        </div>
+        <h4>${item.title}</h4>
+        <p>${item.note}</p>
+      </article>
+    `;
+  }).join('');
+}
+
+function resetSimulation() {
+  if (simulationTimer) {
+    clearInterval(simulationTimer);
+    simulationTimer = null;
+  }
+  renderTimeline();
+  timelineStatusText.textContent = 'Ready for test';
+}
+
+function simulateRun() {
+  resetSimulation();
+  const states = Array(TIMELINE_ITEMS.length).fill('pending');
+  let current = 0;
+  timelineStatusText.textContent = 'Running test workflow...';
+
+  simulationTimer = setInterval(() => {
+    if (current > 0) states[current - 1] = 'done';
+    if (current < states.length) {
+      states[current] = 'running';
+      renderTimeline(states);
+      timelineStatusText.textContent = `Running: ${TIMELINE_ITEMS[current].title}`;
+      current += 1;
+      return;
+    }
+
+    states[states.length - 1] = 'done';
+    renderTimeline(states);
+    timelineStatusText.textContent = 'Pipeline = OK · waiting for manual review';
+    clearInterval(simulationTimer);
+    simulationTimer = null;
+  }, 700);
+}
+
+document.getElementById('simulateRunBtn').addEventListener('click', simulateRun);
+document.getElementById('resetRunBtn').addEventListener('click', resetSimulation);
+
+renderTemplateCards();
+renderWorkflow();
+renderTop3();
+renderChecklist();
+renderTimeline();
+
+</script>
+</body>
+</html>
