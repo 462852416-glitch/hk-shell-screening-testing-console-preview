@@ -1,0 +1,4 @@
+﻿stock_code,company_name,dd_rank,dd_priority_score,source_documents_read,positive_or_supported_fields,risk_or_gating_fields,pending_fields,overall_dd_view,next_action
+00831.HK,利亚零售,1,100.0,2,3,2,1,keep_first_line,"manual PDF read: shareholder table, auditor opinion wording, borrowings note, brand/franchise/licence contract continuity, related-party/transaction perimeter"
+00573.HK,稻香控股,2,94.36,2,2,3,1,second_line_operating_platform_review,"manual PDF read: shareholder table, auditor opinion wording, borrowings note, brand/franchise/licence contract continuity, related-party/transaction perimeter"
+00518.HK,同得仕（集团）,3,90.86,2,2,4,0,third_line_or_reserve_due_to_operating/debt_perimeter,"manual PDF read: shareholder table, auditor opinion wording, borrowings note, brand/franchise/licence contract continuity, related-party/transaction perimeter"
